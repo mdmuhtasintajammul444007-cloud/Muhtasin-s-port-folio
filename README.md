@@ -1,373 +1,482 @@
-Muhtasin's portfolio..
-# Muhtasin-s-port-folio
+Muhtasin's portfolio
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Muhtasin Tajammul | Student Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <title>Muhtasin Tajammul | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg-base: #070812;
+      --bg-elevated: #0e1022;
+      --glass: rgba(18, 21, 43, 0.72);
+      --glass-strong: rgba(24, 28, 56, 0.9);
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-glow: rgba(168, 85, 247, 0.45);
+      --text-main: #f8fafc;
+      --text-muted: #9aa4bf;
+      --accent-purple: #a855f7;
+      --accent-cyan: #22d3ee;
+      --accent-gold: #f5b942;
+      --accent-crimson: #f43f5e;
+    }
+
     * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
-      font-family: 'Poppins', sans-serif;
     }
 
     body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
       min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: radial-gradient(circle at top left, #1e1b4b, #0f172a 55%, #020617);
-      padding: 20px;
-      color: #f8fafc;
       overflow-x: hidden;
+      position: relative;
+      line-height: 1.6;
     }
 
-    /* Ambient Glowing Blobs */
-    body::before,
-    body::after {
-      content: '';
+    /* Layer 1: Subtle Grid Pattern */
+    .layer-grid {
       position: fixed;
-      width: 320px;
-      height: 320px;
-      border-radius: 50%;
-      filter: blur(110px);
-      z-index: 0;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 44px 44px;
+      z-index: -3;
       pointer-events: none;
     }
 
-    body::before {
-      background: rgba(99, 102, 241, 0.35);
-      top: 10%;
-      left: 15%;
+    /* Layer 2: Ambient Glowing Orbs */
+    .layer-ambient {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      overflow: hidden;
     }
 
-    body::after {
-      background: rgba(236, 72, 153, 0.25);
-      bottom: 10%;
-      right: 15%;
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.45;
     }
 
-    .card {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 650px;
-      background: rgba(30, 41, 59, 0.55);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 24px;
-      padding: 36px 32px;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
-      animation: fadeUp 0.7s ease-out;
+    .orb-1 {
+      width: 440px;
+      height: 440px;
+      background: radial-gradient(circle, var(--accent-purple), transparent 70%);
+      top: -120px;
+      left: -100px;
     }
 
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(24px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    .orb-2 {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, var(--accent-cyan), transparent 70%);
+      bottom: -120px;
+      right: -80px;
     }
 
-    .header {
+    .orb-3 {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, var(--accent-gold), transparent 70%);
+      top: 42%;
+      left: 55%;
+      opacity: 0.16;
+    }
+
+    /* Layer 3: Main Container */
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 48px 20px 72px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      text-align: center;
-      margin-bottom: 28px;
+      gap: 28px;
     }
 
-    .avatar {
-      width: 82px;
-      height: 82px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #6366f1, #ec4899);
+    /* Outer Layered Frame */
+    .layered-card {
+      background: linear-gradient(145deg, rgba(168, 85, 247, 0.22), rgba(34, 211, 238, 0.12) 50%, rgba(245, 185, 66, 0.18));
+      padding: 1.5px;
+      border-radius: 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .card-inner {
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 24.5px;
+      padding: 32px;
+    }
+
+    /* Header / Hero Section */
+    .hero {
       display: flex;
-      justify-content: center;
+      flex-wrap: wrap;
       align-items: center;
-      font-size: 28px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      color: #ffffff;
-      box-shadow: 0 0 25px rgba(99, 102, 241, 0.5);
-      margin-bottom: 14px;
-      border: 3px solid rgba(255, 255, 255, 0.2);
+      gap: 28px;
     }
 
-    .header h1 {
-      font-size: 24px;
-      font-weight: 700;
-      background: linear-gradient(to right, #ffffff, #cbd5e1);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 4px;
-    }
-
-    .header p {
-      font-size: 13px;
-      color: #94a3b8;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-    }
-
-    .table-wrapper {
-      overflow: hidden;
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      background: rgba(15, 23, 42, 0.45);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
-    tr {
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-      transition: background 0.25s ease, transform 0.2s ease;
-    }
-
-    tr:last-child {
-      border-bottom: none;
-    }
-
-    tr:hover {
-      background: rgba(99, 102, 241, 0.12);
-    }
-
-    th,
-    td {
-      padding: 16px 20px;
-      text-align: left;
-      font-size: 15px;
-    }
-
-    th {
-      width: 34%;
-      color: #94a3b8;
-      font-weight: 500;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    td {
-      color: #f1f5f9;
-      font-weight: 500;
-    }
-
-    .icon {
-      width: 18px;
-      height: 18px;
-      color: #818cf8;
+    .avatar-ring {
+      position: relative;
+      width: 138px;
+      height: 138px;
+      border-radius: 24px;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-purple), var(--accent-cyan));
+      box-shadow: 0 0 32px rgba(168, 85, 247, 0.4);
       flex-shrink: 0;
     }
 
-    .roll-badge {
-      display: inline-block;
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.25), rgba(168, 85, 247, 0.25));
-      border: 1px solid rgba(129, 140, 248, 0.4);
-      color: #c7d2fe;
-      padding: 4px 14px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 14px;
-      letter-spacing: 0.5px;
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 21px;
+      display: block;
+      background: var(--bg-elevated);
     }
 
-    .fb-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      text-decoration: none;
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      color: #ffffff;
-      padding: 8px 16px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 500;
-      box-shadow: 0 4px 15px rgba(37, 99, 235, 0.35);
-      transition: all 0.25s ease;
+    .hero-info {
+      flex: 1;
+      min-width: 260px;
     }
 
-    .fb-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.55);
-      background: linear-gradient(135deg, #3b82f6, #2563eb);
-    }
-
-    .actions {
-      margin-top: 24px;
+    .badges {
       display: flex;
-      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
-    .copy-btn {
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .badge-business {
+      color: var(--accent-cyan);
+      background: rgba(34, 211, 238, 0.12);
+      border-color: rgba(34, 211, 238, 0.35);
+    }
+
+    .badge-esports {
+      color: var(--accent-gold);
+      background: rgba(245, 185, 66, 0.12);
+      border-color: rgba(245, 185, 66, 0.35);
+    }
+
+    h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(1.9rem, 4vw, 2.65rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #ffffff 10%, #e9d5ff 55%, var(--accent-cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Description Dual Layer Grid */
+    .section-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-main);
+    }
+
+    .section-title span.dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+      box-shadow: 0 0 12px var(--accent-purple);
+    }
+
+    .bio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+    }
+
+    .bio-box {
+      background: var(--glass-strong);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 20px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .bio-box:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-glow);
+    }
+
+    .bio-box h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .bio-box.biz h3 { color: var(--accent-cyan); }
+    .bio-box.esp h3 { color: var(--accent-gold); }
+
+    .bio-box p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    /* Portfolio Table Layer */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 18px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(9, 11, 24, 0.75);
+    }
+
+    table.portfolio-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 540px;
+    }
+
+    table.portfolio-table thead th {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-cyan);
+      background: rgba(168, 85, 247, 0.14);
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    table.portfolio-table tbody tr {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      transition: background 0.2s ease;
+    }
+
+    table.portfolio-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    table.portfolio-table tbody tr:hover {
+      background: rgba(168, 85, 247, 0.08);
+    }
+
+    table.portfolio-table td {
+      padding: 15px 22px;
+      font-size: 0.96rem;
+      vertical-align: middle;
+    }
+
+    td.field-col {
+      font-weight: 600;
+      color: #cbd5e1;
+      width: 34%;
+    }
+
+    td.value-col {
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: rgba(245, 185, 66, 0.14);
+      color: var(--accent-gold);
+      border: 1px solid rgba(245, 185, 66, 0.3);
+    }
+
+    .fb-link {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(255, 255, 255, 0.08);
-      color: #e2e8f0;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 10px 18px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.25s ease;
+      color: var(--accent-cyan);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 10px;
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      transition: all 0.2s ease;
     }
 
-    .copy-btn:hover {
-      background: rgba(255, 255, 255, 0.15);
-      border-color: rgba(255, 255, 255, 0.28);
-      transform: translateY(-1px);
+    .fb-link:hover {
+      background: rgba(34, 211, 238, 0.22);
+      transform: translateX(2px);
     }
 
-    /* Toast Notification */
-    .toast {
-      position: fixed;
-      bottom: 28px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: #10b981;
-      color: #ffffff;
-      padding: 10px 22px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 500;
-      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4);
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.3s ease;
-      z-index: 100;
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      padding-top: 6px;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    @media (max-width: 560px) {
-      .card {
-        padding: 26px 18px;
+    @media (max-width: 600px) {
+      .card-inner {
+        padding: 22px 18px;
       }
-
-      tr {
-        display: flex;
-        flex-direction: column;
-        padding: 12px 16px;
+      .hero {
+        justify-content: center;
+        text-align: center;
       }
-
-      th,
-      td {
-        width: 100%;
-        padding: 4px 0;
-      }
-
-      th {
-        font-size: 13px;
-      }
-
-      td {
-        font-size: 15px;
+      .badges {
+        justify-content: center;
       }
     }
   </style>
 </head>
 <body>
+  <!-- Background Layer 1: Grid -->
+  <div class="layer-grid"></div>
 
-  <div class="card">
-    <div class="header">
-      <div class="avatar">MT</div>
-      <h1>Muhtasin Tajammul</h1>
-      <p>Student Portfolio</p>
-    </div>
-
-    <div class="table-wrapper">
-      <table>
-        <tbody>
-          <tr>
-            <th>
-              <svg class="icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-              </svg>
-              Full Name
-            </th>
-            <td>Muhtasin Tajammul</td>
-          </tr>
-          <tr>
-            <th>
-              <svg class="icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14" />
-              </svg>
-              Roll Number
-            </th>
-            <td><span class="roll-badge">430</span></td>
-          </tr>
-          <tr>
-            <th>
-              <svg class="icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
-              </svg>
-              College
-            </th>
-            <td>Rajshahi Cantonment Public School and College</td>
-          </tr>
-          <tr>
-            <th>
-              <svg class="icon" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
-              </svg>
-              Social Profile
-            </th>
-            <td>
-              <a href="https://www.facebook.com/share/1CRvvdQtvv/" target="_blank" rel="noopener noreferrer" class="fb-btn">
-                Connect on Facebook
-                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                </svg>
-              </a>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="actions">
-      <button class="copy-btn" onclick="copyDetails()">
-        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-        </svg>
-        Copy Details
-      </button>
-    </div>
+  <!-- Background Layer 2: Ambient Glow Orbs -->
+  <div class="layer-ambient">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
   </div>
 
-  <div id="toast" class="toast">Portfolio details copied to clipboard!</div>
+  <!-- Foreground Layer 3: Content -->
+  <main class="container">
 
-  <script>
-    function copyDetails() {
-      const text = `Name: Muhtasin Tajammul\nRoll: 430\nCollege: Rajshahi Cantonment Public School and College\nFacebook: https://www.facebook.com/share/1CRvvdQtvv/`;
-      navigator.clipboard.writeText(text).then(() => {
-        const toast = document.getElementById('toast');
-        toast.classList.add('show');
-        setTimeout(() => {
-          toast.classList.remove('show');
-        }, 2500);
-      });
-    }
-  </script>
+    <!-- Layer A: Hero Identity Card -->
+    <section class="layered-card">
+      <div class="card-inner hero">
+        <div class="avatar-ring">
+          <img
+            src="1000004641.png"
+            alt="Muhtasin Tajammul Esports Profile"
+            onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22140%22 height=%22140%22 viewBox=%220 0 140 140%22><rect width=%22140%22 height=%22140%22 fill=%22%2314172f%22/><text x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23f5b942%22 font-family=%22Arial,sans-serif%22 font-size=%2238%22 font-weight=%22bold%22>MT</text></svg>';"
+          />
+        </div>
+        <div class="hero-info">
+          <div class="badges">
+            <span class="badge badge-business">Business Studies</span>
+            <span class="badge badge-esports">Esports Player</span>
+          </div>
+          <h1>Muhtasin Tajammul</h1>
+          <p class="subtitle">
+            Class XI (Shimul) &bull; Roll 430 &bull; Rajshahi Cantonment Public School and College
+          </p>
+        </div>
+      </div>
+    </section>
 
+    <!-- Layer B: About / Description Section -->
+    <section class="layered-card">
+      <div class="card-inner">
+        <h2 class="section-title"><span class="dot"></span>Description &amp; Dual Focus</h2>
+        <div class="bio-grid">
+          <div class="bio-box biz">
+            <h3>Business Studies Student</h3>
+            <p>
+              Developing strong foundations in commerce, management, finance, and strategic decision-making while balancing academic discipline at Rajshahi Cantonment Public School and College.
+            </p>
+          </div>
+          <div class="bio-box esp">
+            <h3>Competitive Esports Player</h3>
+            <p>
+              Bringing sharp reflexes, tactical awareness, calm under pressure, and team coordination into competitive gaming—applying strategic thinking from both virtual arenas and business concepts.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Layer C: Portfolio Table Section -->
+    <section class="layered-card">
+      <div class="card-inner">
+        <h2 class="section-title"><span class="dot"></span>Student &amp; Player Portfolio Table</h2>
+        <div class="table-wrap">
+          <table class="portfolio-table">
+            <thead>
+              <tr>
+                <th>Attribute</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="field-col">Full Name</td>
+                <td class="value-col">Muhtasin Tajammul</td>
+              </tr>
+              <tr>
+                <td class="field-col">Role / Identity</td>
+                <td class="value-col">Business Studies Student &amp; Esports Player</td>
+              </tr>
+              <tr>
+                <td class="field-col">Class</td>
+                <td class="value-col">XI</td>
+              </tr>
+              <tr>
+                <td class="field-col">Form</td>
+                <td class="value-col"><span class="pill">Shimul</span></td>
+              </tr>
+              <tr>
+                <td class="field-col">Roll Number</td>
+                <td class="value-col">430</td>
+              </tr>
+              <tr>
+                <td class="field-col">College</td>
+                <td class="value-col">Rajshahi Cantonment Public School and College</td>
+              </tr>
+              <tr>
+                <td class="field-col">Facebook Profile</td>
+                <td class="value-col">
+                  <a
+                    class="fb-link"
+                    href="https://www.facebook.com/share/1CRvvdQtvv/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Visit Facebook ID &rarr;
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Crafted for Muhtasin Tajammul &bull; Business &amp; Esports Portfolio
+    </footer>
+  </main>
 </body>
 </html>
